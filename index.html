@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Otobüs Firması Simülatör — Gizlilik Politikası / Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --surface-alt: #edf3f7;
+      --text: #102431;
+      --muted: #4a6272;
+      --border: #d5e1e8;
+      --accent: #0f4c64;
+      --accent-soft: #e4f1f6;
+      --highlight: #a86407;
+      --shadow: 0 8px 28px rgba(12, 34, 48, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #081724;
+        --surface: #0f2636;
+        --surface-alt: #143245;
+        --text: #eef6fb;
+        --muted: #a6c1d0;
+        --border: #25485c;
+        --accent: #6cd6e8;
+        --accent-soft: #15394d;
+        --highlight: #ffc25c;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .brand-sub {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    .lang-nav {
+      display: flex;
+      gap: 8px;
+    }
+    .lang-nav a {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .lang-nav a:hover,
+    .lang-nav a:focus-visible {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      outline: none;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 24px 20px;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 600px) {
+      .wrap {
+        padding: 32px 24px 64px;
+      }
+      .card {
+        padding: 32px 34px;
+      }
+    }
+    .lang-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: 1.65rem;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      margin: 26px 0 8px;
+      font-size: 1.12rem;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    p {
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+    ul {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 0 0 22px;
+      font-size: 0.92rem;
+    }
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .meta-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .meta-value {
+      font-weight: 600;
+      word-break: break-word;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+    .highlight-box {
+      padding: 14px 16px;
+      border-left: 4px solid var(--highlight);
+      background: var(--surface-alt);
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0 18px;
+      font-size: 0.95rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-title">Otobüs Firması Simülatör</span>
+        <span class="brand-sub">com.ottamina.yolpatronu &middot; Osman Teksoy</span>
+      </div>
+      <nav class="lang-nav" aria-label="Dil seçimi / Language selection">
+        <a href="#tr">Türkçe</a>
+        <a href="#en">English</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="tr" lang="tr" class="card">
+        <span class="lang-badge">Türkçe</span>
+        <h1>Gizlilik Politikası</h1>
+        <div class="meta">
+          <div class="meta-item">
+            <span class="meta-label">Uygulama</span>
+            <span class="meta-value">Otobüs Firması Simülatör</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Paket Adı</span>
+            <span class="meta-value"><code>com.ottamina.yolpatronu</code></span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Geliştirici</span>
+            <span class="meta-value">Osman Teksoy</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Yürürlük Tarihi</span>
+            <span class="meta-value">15 Aralık 2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Gizlilik ve Destek İletişimi</span>
+            <span class="meta-value"><a href="mailto:oteksoy53@gmail.com">oteksoy53@gmail.com</a></span>
+          </div>
+        </div>
+
+        <div class="highlight-box">
+          <strong>Özet:</strong> Otobüs Firması Simülatör çevrimdışı çalışan, tek oyunculu bir simülasyon oyunudur. Uygulamanın kendisi kişisel veri toplamaz, üçüncü taraflarla paylaşmaz, hesap gerektirmez ve internet bağlantısı kullanmaz.
+        </div>
+
+        <h2>1. Kapsam</h2>
+        <p>Bu gizlilik politikası, Osman Teksoy tarafından geliştirilen <strong>Otobüs Firması Simülatör</strong> (<code>com.ottamina.yolpatronu</code>) Android uygulamasının veri uygulamalarını açıklar. Uygulamayı kullanarak bu politikada açıklanan esaslar hakkında bilgi sahibi olursunuz.</p>
+
+        <h2>2. Uygulama İçi Veri Toplama, İzinler ve Üçüncü Taraf Hizmetler</h2>
+        <p>Otobüs Firması Simülatör, cihazınızda çevrimdışı çalışacak şekilde tasarlanmıştır:</p>
+        <ul>
+          <li>Uygulama; ad, e-posta, telefon numarası, konum (GPS), rehber, kamera, mikrofon, fotoğraf/medya, cihaz tanımlayıcıları veya reklam kimliği (Advertising ID) dâhil hiçbir kişisel ya da hassas kullanıcı verisini toplamaz, dış sunuculara aktarmaz ve üçüncü taraflarla paylaşmaz.</li>
+          <li>Uygulama internet erişimi veya çalışma zamanı hassas sistem izni talep etmez. Harita ve karayolu verileri uygulama paketinin içinde çevrimdışı olarak yer alır.</li>
+          <li>Uygulamada üçüncü taraf reklam ağı, analitik servisi, çökme raporlama yazılımı, izleyici, uygulama içi satın alma (ödeme) sistemi veya etkin bir bulut hesap oturumu bulunmaz.</li>
+          <li>Oyun içindeki banka kredileri, otobüs alım-satımı, yazıhaneler, rakip firmalar ve &ldquo;Fistagram&rdquo; yolcu yorumları yalnızca kurgusal oyun mekanikleridir; gerçek finansal işlem, gerçek sosyal medya bağlantısı veya kullanıcılar arası etkileşim içermez.</li>
+        </ul>
+
+        <h2>3. Cihazda Yerel Olarak Saklanan Veriler ve Silme Yöntemi</h2>
+        <p>Oyun ilerlemeniz (belirlediğiniz kurgusal şirket adı, logo ve renk seçimleri, filo, personel, sefer ve sanal bütçe kayıtları) ile uygulama tercihleriniz (dil seçimi, performans/pil modu ve yol kararı tercihi) yalnızca cihazınızdaki uygulamaya özel dahili depolama alanında saklanır. Bu kayıtlar geliştiriciye gönderilmez ve Android otomatik bulut yedeklemesi (<code>allowBackup</code>) uygulama yapılandırmasında kapalıdır.</p>
+        <p>Yerel kayıtlarınızı istediğiniz zaman tamamen silebilirsiniz:</p>
+        <ul>
+          <li><strong>Tekil şirket kaydını silmek için:</strong> Uygulamanın Ana Menüsündeki <strong>Kayıtlı Oyunlar</strong> bölümünden ilgili kaydın yanındaki silme düğmesine dokunup onaylayarak kayıt dosyasını ve yedeğini kalıcı olarak silebilirsiniz.</li>
+          <li><strong>Tüm yerel verileri (tercihler dâhil) silmek için:</strong> Android cihazınızda <strong>Ayarlar &gt; Uygulamalar &gt; Otobüs Firması Simülatör &gt; Depolama &gt; Verileri temizle</strong> adımlarını uygulayabilir veya uygulamayı cihazınızdan kaldırabilirsiniz.</li>
+        </ul>
+
+        <h2>4. Google Play Üzerinden Dağıtım</h2>
+        <p>Oyunu Google Play üzerinden edindiğinizde mağazanın veri işleme koşulları da geçerlidir. Uygulamayı indirmeniz, güncellemeniz veya mağaza hizmetlerini kullanmanız sırasında Google LLC tarafından işlenebilecek hesap, cihaz, indirme veya teknik tanılama verileri geliştiriciden bağımsız olarak Google&rsquo;ın kendi gizlilik politikasına (<code>policies.google.com/privacy</code>) ve Google Play koşullarına tabidir. Geliştirici bu süreçler aracılığıyla kişisel verilerinizi toplamaz.</p>
+
+        <h2>5. E-posta ile İletişim Halinde İşlenen Veriler ve Saklama Süresi</h2>
+        <p>Uygulama üzerinden otomatik olarak hiçbir kişisel veri toplanmaz. Yalnızca siz kendi isteğinizle destek, teknik geri bildirim veya gizlilik sorusu için <a href="mailto:oteksoy53@gmail.com">oteksoy53@gmail.com</a> adresine e-posta gönderirseniz, gönderdiğiniz e-posta adresi, mesaj metni ve kendi paylaştığınız ek bilgiler geliştiriciye iletilir.</p>
+        <ul>
+          <li><strong>İşleme amacı:</strong> Bu bilgiler yalnızca mesajınızı yanıtlamak, ilettiğiniz destek veya gizlilik talebini sonuçlandırmak ve gerekli teknik incelemeyi yürütmek amacıyla kullanılır.</li>
+          <li><strong>Paylaşım kısıtı:</strong> İletişim verileriniz satılmaz, reklam veya pazarlama amacıyla kullanılmaz ve yürürlükteki hukuk gereği zorunlu olmadıkça üçüncü taraflarla paylaşılmaz.</li>
+          <li><strong>Saklama süresi ve silme hakkı:</strong> E-posta yazışmaları yalnızca talebin çözülmesi ve olası takip süreci için gerekli makul süre boyunca (veya yasal yükümlülüklerin öngördüğü süre kadar) saklanır. İletişim kayıtlarınızın silinmesini istediğinizde <a href="mailto:oteksoy53@gmail.com">oteksoy53@gmail.com</a> adresine yazarak silme talebinde bulunabilirsiniz; yasal bir saklama yükümlülüğü bulunmadığı sürece kayıtlarınız makul sürede silinir.</li>
+        </ul>
+
+        <h2>6. Veri Güvenliği</h2>
+        <p>Yerel oyun dosyaları Android işletim sisteminin uygulamaya özel yalıtılmış depolama alanında tutulur ve ağ üzerinden iletilmez. İsteğe bağlı destek yazışmaları yalnızca geliştiricinin erişimine açık biçimde muhafaza edilir ve yalnızca destek amacıyla işlenir.</p>
+
+        <h2>7. Çocukların Gizliliği</h2>
+        <p>Otobüs Firması Simülatör, çocuklardan veya herhangi bir yaş grubundan uygulama içinde kişisel veri toplamaz. Bir çocuğun ebeveyn veya vasi onayı olmaksızın <a href="mailto:oteksoy53@gmail.com">oteksoy53@gmail.com</a> adresine e-posta gönderdiğini düşünüyorsanız aynı adresten iletişime geçerek ilgili yazışmanın silinmesini talep edebilirsiniz.</p>
+
+        <h2>8. Politika Güncellemeleri ve İletişim</h2>
+        <p>Uygulamanın veri işleme uygulamalarında değişiklik yapılması hâlinde bu gizlilik politikası güncellenir ve yeni yürürlük tarihi sayfanın üst kısmında belirtilir. Gizlilik politikası, kişisel verileriniz veya silme talepleriniz hakkında her türlü soru için geliştirici <strong>Osman Teksoy</strong> ile <a href="mailto:oteksoy53@gmail.com">oteksoy53@gmail.com</a> adresinden iletişime geçebilirsiniz.</p>
+      </section>
+
+      <section id="en" lang="en" class="card">
+        <span class="lang-badge">English</span>
+        <h1>Privacy Policy</h1>
+        <div class="meta">
+          <div class="meta-item">
+            <span class="meta-label">Application</span>
+            <span class="meta-value">Otobüs Firması Simülatör</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Package Name</span>
+            <span class="meta-value"><code>com.ottamina.yolpatronu</code></span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Developer</span>
+            <span class="meta-value">Osman Teksoy</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Effective Date</span>
+            <span class="meta-value">December 15, 2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Privacy &amp; Support Contact</span>
+            <span class="meta-value"><a href="mailto:oteksoy53@gmail.com">oteksoy53@gmail.com</a></span>
+          </div>
+        </div>
+
+        <div class="highlight-box">
+          <strong>Summary:</strong> Otobüs Firması Simülatör is a single-player, offline bus company simulation game. The app itself does not collect or share personal data, does not require an account, and does not use an internet connection.
+        </div>
+
+        <h2>1. Scope</h2>
+        <p>This Privacy Policy explains the privacy practices for the Android application <strong>Otobüs Firması Simülatör</strong> (<code>com.ottamina.yolpatronu</code>), developed by <strong>Osman Teksoy</strong>.</p>
+
+        <h2>2. No In-App Data Collection, Permissions, or Third-Party SDKs</h2>
+        <p>Otobüs Firması Simülatör is designed to operate completely offline on your device:</p>
+        <ul>
+          <li>The app does not access, collect, transmit, or share personal or sensitive user data, including names, email addresses, phone numbers, location (GPS), contacts, camera, microphone, photos/media, device identifiers, or Advertising IDs.</li>
+          <li>The app does not request internet access or runtime sensitive system permissions. Map and road network data are bundled locally inside the app.</li>
+          <li>No third-party advertising networks, analytics services, crash-reporting SDKs, tracking tools, in-app purchase (billing) systems, or active cloud-account sign-in integrations are included or active in the app.</li>
+          <li>In-game bank loans, bus purchases, ticket offices, rival bus companies, and &ldquo;Fistagram&rdquo; passenger comments are strictly fictional, local simulation mechanics with virtual currency and pre-built text; they involve no real financial services, external social networks, or user-to-user interaction.</li>
+        </ul>
+
+        <h2>3. Locally Stored Data and Deletion</h2>
+        <p>Your game progress (such as your fictional company name, logo and color selections, fleet, staff, trips, and virtual finances) and app preferences (language, battery/performance mode, and road decision preference) are stored strictly on your device inside Android&rsquo;s app-private internal storage. This data never leaves your device, and Android Auto Backup (<code>allowBackup</code>) is disabled in the app configuration.</p>
+        <p>You can delete your local data at any time:</p>
+        <ul>
+          <li><strong>Delete an individual company save:</strong> Open <strong>Saved Games</strong> on the app&rsquo;s Main Menu, tap the delete icon next to the save slot, and confirm to permanently erase the save file and its backup.</li>
+          <li><strong>Delete all local data (including preferences):</strong> Open Android <strong>Settings &gt; Apps &gt; Otobüs Firması Simülatör &gt; Storage &gt; Clear data</strong>, or uninstall the app from your device.</li>
+        </ul>
+
+        <h2>4. Distribution via Google Play</h2>
+        <p>Otobüs Firması Simülatör is distributed through Google Play. Any account, device, download, update, or diagnostic data that Google LLC may process in connection with Google Play store operations is governed independently by Google&rsquo;s Privacy Policy (<code>policies.google.com/privacy</code>) and Google Play terms. The developer does not collect your personal data through those store services.</p>
+
+        <h2>5. Voluntary Support Emails, Purpose, and Retention</h2>
+        <p>The app does not automatically collect personal information. Only if you voluntarily contact the developer by email at <a href="mailto:oteksoy53@gmail.com">oteksoy53@gmail.com</a> for support, bug reports, or privacy inquiries will the developer receive your email address, message content, and any information you choose to include.</p>
+        <ul>
+          <li><strong>Purpose of use:</strong> Such information is used solely to reply to your inquiry, troubleshoot technical issues you report, and fulfill your support or privacy request.</li>
+          <li><strong>No sale or third-party sharing:</strong> Support correspondence is never sold, used for advertising or profiling, or shared with third parties unless required by applicable law.</li>
+          <li><strong>Retention and deletion:</strong> Emails are retained only for as long as reasonably necessary to resolve your request and handle follow-up communication (or as required by applicable law). You may request deletion of your email correspondence at any time by writing to <a href="mailto:oteksoy53@gmail.com">oteksoy53@gmail.com</a>, and it will be deleted unless retention is legally required.</li>
+        </ul>
+
+        <h2>6. Data Security</h2>
+        <p>Local game files remain inside Android&rsquo;s sandboxed app-private storage and are never transmitted over a network. Voluntary support emails are handled solely by the developer and restricted to responding to user inquiries.</p>
+
+        <h2>7. Children&rsquo;s Privacy</h2>
+        <p>Otobüs Firması Simülatör does not collect personal information inside the app from children or any other users. If you are a parent or guardian and believe a child has emailed <a href="mailto:oteksoy53@gmail.com">oteksoy53@gmail.com</a> without your consent, please contact <a href="mailto:oteksoy53@gmail.com">oteksoy53@gmail.com</a> to request deletion of that correspondence.</p>
+
+        <h2>8. Policy Changes and Contact</h2>
+        <p>If the app&rsquo;s privacy practices change in the future, this Privacy Policy will be updated and the new effective date will be posted at the top of this page. For any questions or requests regarding privacy or data deletion, please contact the developer, <strong>Osman Teksoy</strong>, at <a href="mailto:oteksoy53@gmail.com">oteksoy53@gmail.com</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Otobüs Firması Simülatör (<code>com.ottamina.yolpatronu</code>) &middot; Osman Teksoy &middot; 15 Aralık 2026 / December 15, 2026</p>
+    </footer>
+  </div>
+</body>
+</html>
